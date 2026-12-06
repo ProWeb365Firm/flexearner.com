@@ -9,6 +9,8 @@
 	<script src="../wp-content/themes/soledad/js/html5.js"></script>
 	<![endif]-->
 
+	<meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
+
 	<!-- This site is optimized with the Yoast SEO plugin v28.7 - https://yoast.com/product/yoast-seo-wordpress/ -->
 	<title>Contact - FlexEarner.com</title>
 	<link rel="canonical" href="https://flexearner.com/contact/" />
@@ -540,8 +542,8 @@ var portfolioDataJs = portfolioDataJs || [];var PENCILOCALCACHE = {};
 
 <div class="wpcf7 no-js" id="wpcf7-f1713-p1695-o1" lang="en-US" dir="ltr" data-wpcf7-id="1713">
 <div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
-<form action="https://forms.flexearner.com/send.php" method="post" class="wpcf7-form init" aria-label="Contact form" data-status="init">
-<div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website_url" tabindex="-1" autocomplete="off"></div>
+<form action="https://forms.flexearner.com/send.php" method="post" class="wpcf7-form init" aria-label="Contact form" data-status="init" novalidate>
+<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><input type="text" name="website_url" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
 <input type="hidden" name="_back" value="/contact/" />
 <fieldset class="hidden-fields-container"><input type="hidden" name="_wpcf7" value="1713" /><input type="hidden" name="_wpcf7_version" value="6.1.7" /><input type="hidden" name="_wpcf7_locale" value="en_US" /><input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f1713-p1695-o1" /><input type="hidden" name="_wpcf7_container_post" value="1695" /><input type="hidden" name="_wpcf7_posted_data_hash" value="" />
 </fieldset>
@@ -772,6 +774,14 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 
 
 <script id="fx-sent-msg">(function(){var m=location.search.match(/[?&]sent=(\d)/);if(!m)return;var f=document.querySelector('form.wpcf7-form');if(!f)return;var o=f.querySelector('.wpcf7-response-output');if(!o){o=document.createElement('div');o.className='wpcf7-response-output';f.appendChild(o);}var ok=m[1]==='1';f.classList.remove('init');f.classList.add(ok?'sent':'failed');o.removeAttribute('aria-hidden');o.style.display='block';o.textContent=ok?'Thank you for your message. It has been sent.':'There was an error trying to send your message. Please try again later.';})();</script>
+<script id="fx-submit">(function(){var f=document.querySelector('form.wpcf7-form');if(!f)return;var b=f.querySelector('input[type="submit"]'),label=b?b.value:'Submit';
+function say(msg){var o=f.querySelector('.wpcf7-response-output');if(!o){o=document.createElement('div');o.className='wpcf7-response-output';f.appendChild(o);}f.classList.remove('init','sent','failed');f.classList.add('invalid');o.removeAttribute('aria-hidden');o.style.display='block';o.textContent=msg;}
+f.addEventListener('submit',function(e){var name=f.elements['your-name'].value.trim(),email=f.elements['your-email'].value.trim(),msg=f.elements['your-message'].value.trim();
+if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!msg){e.preventDefault();say('Please enter your name, a valid email address and your message.');return;}
+/* A real visitor clicked Submit: clear the hidden spam-trap field in case autofill filled it (bots that skip scripts still get caught). */
+if(f.elements.website_url){f.elements.website_url.value='';}
+if(b){b.disabled=true;b.value='Sending\u2026';}});
+window.addEventListener('pageshow',function(){if(b){b.disabled=false;b.value=label;}});})();</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
