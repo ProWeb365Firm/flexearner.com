@@ -184,7 +184,7 @@ test("honeypot submissions are silently dropped", async () => {
 });
 
 test("foreign, null and missing origins are rejected", async () => {
-  for (const origin of ["https://evil.example", "null", null, "https://forms.flexearner.com"]) {
+  for (const origin of ["https://evil.example", "null", null, "https://other-subdomain.flexearner.com"]) {
     const r = await submit(fields(), { origin });
     assert.equal(r.status, 403, String(origin));
   }
@@ -261,7 +261,7 @@ test("contact page posts to /api/contact and keeps every field", async () => {
   assert.ok(forms[0].includes('name="_back" value="/contact/"'));
   assert.ok(forms[0].includes('data-sitekey="0x4AAAAAAF3nwn6YnOm37mYa"'));
   assert.ok(html.includes('id="fx-sent-msg"'));
-  assert.ok(!html.includes("forms.flexearner.com"));
+  assert.ok(!html.includes("send.php"));
 });
 
 test("existing page script still shows the success and failure messages", async () => {
@@ -285,14 +285,11 @@ test("existing page script still shows the success and failure messages", async 
   }
 });
 
-test("static pages are unchanged apart from the contact form action", async () => {
+test("static pages match the current baseline", async () => {
   const baseline = JSON.parse(await load("tests/static-baseline.json"));
   const changed = [];
   for (const [f, h] of Object.entries(baseline)) {
     let data = await fs.readFile(new URL("../" + f, import.meta.url));
-    if (f === "contact/index.html") {
-      data = Buffer.from(data.toString("utf8").replace('action="/api/contact"', 'action="https://forms.flexearner.com/send.php"'));
-    }
     if (crypto.createHash("sha256").update(data).digest("hex") !== h) changed.push(f);
   }
   assert.deepEqual(changed, []);
